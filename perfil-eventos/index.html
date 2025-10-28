@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil Eventos</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Estilos locales -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0B1220] text-white font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-[#0B1220] border-b border-gray-700 shadow-md">
+    <div class="container mx-auto px-4 flex items-center justify-between py-4">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-3">
+        <img src="static/logo-blanco.png" alt="Logo" class="w-28">
+        <h1 class="text-xl font-semibold tracking-wide">
+          <span class="border-l-2 border-teal-400 pl-2">Galileo Events</span>
+        </h1>
+      </a>
+
+      <!-- Botón menú móvil -->
+      <button id="menu-btn" class="text-gray-200 md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Links -->
+      <div id="menu" class="hidden md:flex flex-col md:flex-row md:items-center w-full md:w-auto mt-3 md:mt-0">
+        <ul class="flex flex-col md:flex-row md:space-x-6 text-gray-300">
+          <li><a href="#" class="block py-2 hover:text-teal-400 transition">Inicio</a></li>
+          <li><a href="#" class="block py-2 hover:text-teal-400 transition">Perfil</a></li>
+          <li><a href="#" class="block py-2 hover:text-teal-400 transition">Asignados</a></li>
+          <li><a href="#" class="block py-2 hover:text-teal-400 transition">Pagos</a></li>
+          <li><a href="#" class="block py-2 hover:text-teal-400 transition">Carrito</a></li>
+
+          <!-- Dropdown -->
+          <li class="relative group">
+            <button class="flex items-center py-2 hover:text-teal-400 transition">
+              Más
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <ul class="absolute hidden group-hover:block bg-[#111A2F] text-gray-200 shadow-lg rounded-md mt-1 w-56">
+              <li><a href="#" class="block px-4 py-2 hover:bg-teal-500 hover:text-white">Buscar participantes</a></li>
+              <li><a href="#" class="block px-4 py-2 hover:bg-teal-500 hover:text-white">Administración ExpoGalileo</a></li>
+              <li><a href="#" class="block px-4 py-2 hover:bg-teal-500 hover:text-white">Reportes de evaluación</a></li>
+            </ul>
+          </li>
+
+          <!-- Dropdown -->
+            <li class="relative group">
+                <button class="flex items-center py-2 hover:text-teal-400 transition">
+                Idioma
+                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+                </svg>
+                </button>
+                <ul class="albsolute hidden group-hover:block bg-[#111A2F] text-gray-200 shadow-lg rounded-md mt-1 w-48">
+                <li><a href="#" class="block px-4 py-2 hover:bg-teal-500 hover:text-white">Español</a></li>
+                <li><a href="#" class="block px-4 py-2 hover:bg-teal-500 hover:text-white">Inglés</a></li>
+                </ul>
+
+        <!-- Formulario de búsqueda -->
+        <form id="searchForm" class="mt-3 md:mt-0 md:ml-6 flex items-center">
+          <input type="text" id="searchInput" placeholder="Buscar Evento"
+                 class="px-3 py-1 rounded-l-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+          <button type="submit"
+                  class="px-3 py-1 bg-teal-500 rounded-r-md hover:bg-teal-400 transition text-white">Buscar</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero section -->
+
+  <!-- Sección: Datos Personales -->
+  <main class="container mx-auto px-4 py-10">
+  <section id="datos-personales" class="max-w-5xl mx-auto bg-transparent hidden">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Datos Personales</h2>
+
+      <form id="personalForm" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">Nombres</label>
+            <input type="text" name="nombres" placeholder="Nombres" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">Apellidos</label>
+            <input type="text" name="apellidos" placeholder="Apellidos" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">Teléfono</label>
+            <input type="tel" name="telefono" placeholder="+502" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">Fecha de Nacimiento</label>
+            <input type="date" name="nacimiento" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">Nacionalidad</label>
+            <select name="nacionalidad" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <option>Guatemalteca</option>
+              <option>Otra</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">Documento</label>
+            <select name="documento" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <option>CUI</option>
+              <option>DPI</option>
+              <option>Pasaporte</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-2">País</label>
+            <select name="pais" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <option>Guatemala</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm text-gray-300 mb-2">CUI</label>
+            <input type="text" name="cui" class="w-full px-3 py-2 rounded-md bg-[#111A2F] border border-gray-600 text-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="px-4 py-2 bg-teal-500 hover:bg-teal-400 text-white rounded-md">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Sección: Carné Virtual (visible por defecto) -->
+  <main class="container mx-auto px-4 py-8">
+    <section id="carne-virtual" class="max-w-5xl mx-auto bg-transparent">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-6">Carné Virtual</h2>
+
+      <div class="bg-[#0F1724] rounded-lg p-6 shadow-md flex flex-col md:flex-row items-center gap-6">
+        <!-- Foto participante -->
+        <div class="w-40 h-40 bg-gray-200 rounded-md overflow-hidden flex items-center justify-center">
+          <img src="static/avatar-placeholder.png" alt="Foto participante" class="object-cover w-full h-full">
+        </div>
+
+        <!-- QR y texto -->
+        <div class="flex-1 flex flex-col items-center md:items-start md:flex-row md:justify-between w-full">
+          <div class="flex-1 text-center md:text-left md:pr-6">
+            <p class="text-lg font-semibold">MARÍA JIMENA GAITAN ANZUETO</p>
+          </div>
+
+          <div class="flex flex-col items-center bg-white p-3 rounded-md">
+            <img src="static/qr-placeholder.png" alt="QR Participante" class="w-40 h-40 object-contain bg-white">
+            <span class="mt-2 text-sm text-gray-700">PARTICIPANTE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+   <nav id="bottomNavigation" class="bottom-nav fixed bottom-0 left-1/2 transform -translate-x-1/2 z-50 drop-shadow-xl animate-fade-up animate-ease-in-out duration-300">
+    <!-- Toggle Navigation Button arriba -->
+    <div class="toggle-container flex justify-center">
+        <button id="navToggle" class="nav-toggle-vertical flex items-center justify-center w-18 md:w-48 h-6 px-4 bg-white/80 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 hover:text-teal-600 dark:hover:text-teal-400 rounded-t-lg shadow-sm cursor-pointer">
+            <svg id="navToggleIcon" class="w-18 h-5" fill="none" stroke="currentColor" viewBox="0 0 64 20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M48 6l-16 8-16-8"></path></svg>
+        </button>
+    </div>
+
+    <!-- Contenedor principal del navbar -->
+    <div class="nav-items-container rounded-xl h-16 px-2 mx-auto w-fit min-w-[280px] sm:min-w-[320px] lg:min-w-[400px] flex items-center justify-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg backdrop-blur-md">
+  <!-- Detalle del Evento -->
+  <button class="nav-item relative flex flex-col items-center justify-center px-2 py-2 sm:px-3 lg:px-4 lg:py-3 cursor-pointer min-h-[50px] sm:min-h-[55px] lg:min-h-[60px] min-w-[50px] sm:min-w-[55px] lg:min-w-[70px] text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-teal-900 hover:text-teal-700 dark:hover:text-teal-400 [&amp;.active]:bg-teal-100 dark:[&amp;.active]:bg-teal-900/40 [&amp;.active]:text-teal-700 dark:[&amp;.active]:text-teal-300 first:rounded-l-lg last:rounded-r-lg group border-none" data-section="datos-personales">
+            <svg class="nav-icon w-[18px] h-[18px] sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px] mb-0 sm:mb-0.5 transition-all duration-300 stroke-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z">
+                </path>
+            </svg>
+            <span class="nav-text text-xs lg:text-sm font-medium text-center leading-none opacity-90 group-[.active]:opacity-100 group-[.active]:font-semibold transition-opacity duration-300 hidden sm:block text-slate-700 dark:text-slate-200">
+                Información personal
+            </span>
+        </button>
+
+        
+        
+        
+            
+            <button class="nav-item relative flex flex-col items-center justify-center px-2 py-2 sm:px-3 lg:px-4 lg:py-3 cursor-pointer min-h-[50px] sm:min-h-[55px] lg:min-h-[60px] min-w-[50px] sm:min-w-[55px] lg:min-w-[70px] text-slate-500 dark:text-slate-400 hover:bg-blue-500/10 dark:hover:bg-blue-400/15 hover:text-teal-600 dark:hover:text-teal-400 [&amp;.active]:bg-blue-500/15 dark:[&amp;.active]:bg-blue-400/20 [&amp;.active]:text-teal-600 dark:[&amp;.active]:text-teal-400 first:rounded-l-lg last:rounded-r-lg group" data-section="carne-virtual">
+                <svg class="nav-icon w-[18px] h-[18px] sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px] mb-0 sm:mb-0.5 transition-all duration-300 stroke-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg>
+                <span class="nav-text text-xs lg:text-sm font-medium text-center leading-none opacity-90 group-[.active]:opacity-100 group-[.active]:font-semibold transition-opacity duration-300 hidden sm:block text-slate-700 dark:text-slate-200">
+                    Carné Virtual
+                </span>
+            </button>
+        
+            <!-- relacionar cuentas -->
+             <button class="nav-item relative flex flex-col items-center justify-center px-2 py-2 sm:px-3 lg:px-4 lg:py-3 cursor-pointer min-h-[50px] sm:min-h-[55px] lg:min-h-[60px] min-w-[50px] sm:min-w-[55px] lg:min-w-[70px] text-slate-500 dark:text-slate-400 hover:bg-blue-500/10 dark:hover:bg-blue-400/15 hover:text-teal-600 dark:hover:text-teal-400 [&amp;.active]:bg-blue-500/15 dark:[&amp;.active]:bg-blue-400/20 [&amp;.active]:text-teal-600 dark:[&amp;.active]:text-teal-400 first:rounded-l-lg last:rounded-r-lg group" data-section="relacionar-cuentas">
+                <svg class="nav-icon w-[18px] h-[18px] sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px] mb-0 sm:mb-0.5 transition-all duration-300 stroke-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg>
+                <span class="nav-text text-xs lg:text-sm font-medium text-center leading-none opacity-90 group-[.active]:opacity-100 group-[.active]:font-semibold transition-opacity duration-300 hidden sm:block text-slate-700 dark:text-slate-200">
+                    Relacionar mis Cuentas 
+                </span>
+            </button>
+        
+            </div>
+</nav>
+
+        
+       
+
+  
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+# .gitignore para proyecto 'perfil' - Python / web
+# Ignora archivos temporales de SO, entornos virtuales, caches, IDEs y secretos
+
+########################
+# Sistema operativo
+########################
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+########################
+# Python
+########################
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+wheelhouse/
+
+# Virtual environments
+venv/
+venv*/
+ENV/
+env/
+.env
+.venv/
+.Python
+
+# Installer logs
+pip-log.txt
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+nosetests.xml
+*.cover
+
+# mypy / pyright / pytype
+.mypy_cache/
+.pytype/
+
+# Pyre
+.pyre/
+
+########################
+# IDEs / Editors
+########################
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+########################
+# Node / frontend
+########################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.parcel-cache/
+dist/
+
+########################
+# Logs and databases
+########################
+logs/
+*.log
+*.log.*
+*.sqlite3
+*.db
+*.sqlite
+
+########################
+# Secrets / credentials
+########################
+.env
+env.local
+secrets/
+*.pem
+*.key
+credentials.json
+
+########################
+# OS generated files
+########################
+Thumbs.db
+ehthumbs.db
+Icon?
+
+########################
+# Misc
+########################
+*.bak
+*.tmp
+*.swp
+*~
+*.orig
+
+# local settings
+.local
+
+########################
+# JetBrains
+########################
+.idea/
+*.iml
+
+# Visual Studio
+.vs/
+
+########################
+# Coverage reports
+########################
+coverage/
+htmlcov/
+
+# End of .gitignore
+
